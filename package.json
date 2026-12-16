@@ -1,0 +1,39 @@
+{
+  "name": "mail-goblin",
+  "version": "0.1.0",
+  "description": "A goblin that eats your old Gmail. Frees your 15 GB Google storage with a local AI model: your email never leaves your computer.",
+  "type": "module",
+  "bin": {
+    "mail-goblin": "src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "demo": "node src/cli.js --demo",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "keywords": [
+    "gmail",
+    "storage",
+    "cleanup",
+    "ollama",
+    "local-llm",
+    "privacy",
+    "imap"
+  ],
+  "files": [
+    "src",
+    "public",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "imapflow": "^2.15.0"
+  },
+  "devDependencies": {
+    "hoodiecrow-imap": "^3.3.1"
+  }
+}

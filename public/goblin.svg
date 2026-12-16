@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 150">
+        
+        <path fill="#4e9f3d" d="M34 78 C18 70 6 58 2 46 C16 50 30 56 44 64 Z"/>
+        <path fill="#4e9f3d" d="M126 78 C142 70 154 58 158 46 C144 50 130 56 116 64 Z"/>
+        <path fill="#2f6e24" opacity=".55" d="M34 74 C24 68 16 60 12 54 C22 57 31 61 40 66 Z"/>
+        <path fill="#2f6e24" opacity=".55" d="M126 74 C136 68 144 60 148 54 C138 57 129 61 120 66 Z"/>
+        
+        <path fill="#4e9f3d" d="M80 30 C112 30 130 50 130 80 C130 112 108 134 80 134 C52 134 30 112 30 80 C30 50 48 30 80 30 Z"/>
+        
+        <path stroke="#2f6e24" stroke-width="5" stroke-linecap="round" fill="none" d="M50 66 L70 72"/>
+        <path stroke="#2f6e24" stroke-width="5" stroke-linecap="round" fill="none" d="M110 66 L90 72"/>
+        <ellipse fill="#fff8d6" cx="62" cy="82" rx="11" ry="10"/>
+        <ellipse fill="#fff8d6" cx="98" cy="82" rx="11" ry="10"/>
+        <circle fill="#141915" cx="65" cy="84" r="4.5"/>
+        <circle fill="#141915" cx="95" cy="84" r="4.5"/>
+        
+        <path fill="#2f6e24" d="M80 86 C84 94 86 98 80 100 C75 98 76 94 80 86 Z"/>
+        
+        <g >
+          <path fill="#3a1420" d="M54 106 C64 112 96 112 106 106 C104 122 92 128 80 128 C68 128 56 122 54 106 Z"/>
+          <path fill="#fffbe8" d="M62 109 L66 117 L70 110 Z"/>
+          <path fill="#fffbe8" d="M90 110 L94 117 L98 109 Z"/>
+        </g>
+        <path fill="none" stroke="#2f6e24" stroke-width="4" stroke-linecap="round" d="M52 105 C64 112 96 112 108 105"/>
+        
+        <path fill="#ffc61a" stroke="#1d1700" stroke-width="3" stroke-linejoin="round" d="M40 50 C40 22 58 8 80 8 C102 8 120 22 120 50 Z"/>
+        <rect fill="#ffc61a" stroke="#1d1700" stroke-width="3" stroke-linejoin="round" x="28" y="46" width="104" height="11" rx="5.5"/>
+        <path fill="none" stroke="#1d1700" stroke-width="3" stroke-linecap="round" opacity=".35" d="M80 10 L80 46"/>
+        <path fill="none" stroke="#1d1700" stroke-width="3" stroke-linecap="round" opacity=".35" d="M62 14 C58 26 57 36 58 46"/>
+        <path fill="none" stroke="#1d1700" stroke-width="3" stroke-linecap="round" opacity=".35" d="M98 14 C102 26 103 36 102 46"/>
+      </svg>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="goblin-token" content="__GOBLIN_TOKEN__">
+  <title>Mail Goblin</title>
+  <link rel="icon" href="goblin.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    <defs>
+      <symbol id="goblin" viewBox="0 0 160 150">
+        <!-- ears -->
+        <path class="g-skin" d="M34 78 C18 70 6 58 2 46 C16 50 30 56 44 64 Z"/>
+        <path class="g-skin" d="M126 78 C142 70 154 58 158 46 C144 50 130 56 116 64 Z"/>
+        <path class="g-ear-in" d="M34 74 C24 68 16 60 12 54 C22 57 31 61 40 66 Z"/>
+        <path class="g-ear-in" d="M126 74 C136 68 144 60 148 54 C138 57 129 61 120 66 Z"/>
+        <!-- head -->
+        <path class="g-skin" d="M80 30 C112 30 130 50 130 80 C130 112 108 134 80 134 C52 134 30 112 30 80 C30 50 48 30 80 30 Z"/>
+        <!-- brows and eyes -->
+        <path class="g-line" d="M50 66 L70 72"/>
+        <path class="g-line" d="M110 66 L90 72"/>
+        <ellipse class="g-eye" cx="62" cy="82" rx="11" ry="10"/>
+        <ellipse class="g-eye" cx="98" cy="82" rx="11" ry="10"/>
+        <circle class="g-pupil" cx="65" cy="84" r="4.5"/>
+        <circle class="g-pupil" cx="95" cy="84" r="4.5"/>
+        <!-- nose -->
+        <path class="g-nose" d="M80 86 C84 94 86 98 80 100 C75 98 76 94 80 86 Z"/>
+        <!-- mouth: the jaw drops when the goblin eats -->
+        <g class="g-jaw">
+          <path class="g-mouth" d="M54 106 C64 112 96 112 106 106 C104 122 92 128 80 128 C68 128 56 122 54 106 Z"/>
+          <path class="g-tooth" d="M62 109 L66 117 L70 110 Z"/>
+          <path class="g-tooth" d="M90 110 L94 117 L98 109 Z"/>
+        </g>
+        <path class="g-lip" d="M52 105 C64 112 96 112 108 105"/>
+        <!-- hard hat -->
+        <path class="g-hat" d="M40 50 C40 22 58 8 80 8 C102 8 120 22 120 50 Z"/>
+        <rect class="g-hat" x="28" y="46" width="104" height="11" rx="5.5"/>
+        <path class="g-hat-ridge" d="M80 10 L80 46"/>
+        <path class="g-hat-ridge" d="M62 14 C58 26 57 36 58 46"/>
+        <path class="g-hat-ridge" d="M98 14 C102 26 103 36 102 46"/>
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 7V4.5h4V7M6.5 7l1 13h9l1-13"/><path d="M10.5 11v5.5M13.5 11v5.5"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7 4.5 11.5 9 16"/><path d="M5 11.5h9.5a5 5 0 0 1 0 10H11"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 4 2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6Z"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5v4h-4"/></symbol>
+      <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/></symbol>
+      <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5 11 13M17 14v5.5H4.5V7H10"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="rail">
+    <div class="brand">
+      <svg class="brand-goblin" aria-hidden="true"><use href="#goblin"/></svg>
+      <span class="brand-name">Mail Goblin</span>
+    </div>
+    <p class="local" title="Mail Goblin runs on 127.0.0.1. Your email goes from Gmail straight to this computer and nowhere else.">
+      <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+      <span>Runs only on this computer</span>
+    </p>
+    <div class="account" id="account" hidden>
+      <span class="account-label" id="account-label"></span>
+      <button class="btn btn-quiet btn-small" id="disconnect" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Connect -->
+    <section class="connect" id="connect" aria-labelledby="connect-title">
+      <div class="connect-art">
+        <svg class="connect-goblin" aria-hidden="true"><use href="#goblin"/></svg>
+      </div>
+      <div class="connect-body">
+        <h1 id="connect-title">Your Gmail is full.<br>The goblin is hungry.</h1>
+        <p class="lede">Gmail, Drive and Photos share 15 GB. Mail Goblin weighs every sender, sorts the junk with a model on your own computer, and moves what you pick to Trash.</p>
+        <form class="connect-form" id="connect-form" autocomplete="off">
+          <label class="field">
+            <span>Gmail address</span>
+            <input type="email" name="email" id="email" placeholder="you@gmail.com" required spellcheck="false">
+          </label>
+          <label class="field">
+            <span>App password</span>
+            <input type="password" name="password" id="password" placeholder="16 letters from Google" required spellcheck="false">
+          </label>
+          <p class="hint">Your normal password will not work. <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noreferrer">Make an app password</a> (needs 2-step verification). Mail Goblin keeps it in memory and forgets it when you sign out.</p>
+          <details class="more">
+            <summary>Not Gmail?</summary>
+            <label class="field">
+              <span>IMAP server</span>
+              <input type="text" name="host" id="host" placeholder="imap.example.com" spellcheck="false">
+            </label>
+            <p class="hint">Built for Gmail. Outlook, iCloud and Yahoo addresses are recognised but not tested yet; other providers need their IMAP server.</p>
+          </details>
+          <p class="form-error" id="connect-error" role="alert" hidden></p>
+          <div class="connect-actions">
+            <button class="btn btn-primary" type="submit" id="connect-btn">Connect and weigh my mail</button>
+            <button class="btn btn-quiet" type="button" id="demo-btn">Try a made-up mailbox</button>
+          </div>
+        </form>
+        <ul class="promises">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span><b>Never leaves this computer.</b> It reads sender, subject and size, never the message itself.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg><span><b>Trash, not delete.</b> Everything sits in Gmail's Trash for 30 days, and Undo puts it back.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span><b>Starred mail is never touched.</b> Receipts and people are never picked for you.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section class="work" id="work" hidden>
+      <section class="scale" aria-labelledby="scale-title">
+        <div class="scale-head">
+          <h2 id="scale-title" class="sr">Storage</h2>
+          <p class="readout" id="readout" aria-live="polite"><span class="readout-used" id="readout-used">0.0</span><span class="readout-of" id="readout-of"> / 15 GB</span></p>
+          <div class="scale-side">
+            <p class="scale-note" id="scale-note"></p>
+            <button class="btn btn-quiet btn-small" type="button" id="refresh"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>Weigh again</button>
+          </div>
+        </div>
+        <div class="bar" id="bar" role="img" aria-label=""></div>
+        <ul class="legend" id="legend"></ul>
+        <div class="scan" id="scan" hidden>
+          <div class="scan-track"><div class="scan-fill" id="scan-fill"></div></div>
+          <p class="scan-text" id="scan-text">Weighing your mail…</p>
+        </div>
+      </section>
+
+      <div class="workarea">
+        <section class="senders" aria-labelledby="senders-title">
+          <div class="senders-head">
+            <h2 id="senders-title">Who is eating your space</h2>
+            <div class="model" id="model">
+              <svg class="icon" aria-hidden="true"><use href="#i-chip"/></svg>
+              <label class="sr" for="model-select">Local model</label>
+              <select id="model-select"></select>
+              <button class="btn btn-quiet btn-small" type="button" id="sort-btn">Sort with this model</button>
+              <span class="model-status" id="model-status"></span>
+            </div>
+          </div>
+          <div class="toolbar">
+            <div class="tabs" role="tablist" id="tabs" aria-label="Filter senders"></div>
+            <label class="search"><span class="sr">Find a sender</span><input type="search" id="search" placeholder="Find a sender" spellcheck="false"></label>
+          </div>
+          <div class="table-wrap">
+            <table class="table" id="table">
+              <thead>
+                <tr>
+                  <th class="c-check"><input type="checkbox" id="check-all" aria-label="Tick every sender shown"></th>
+                  <th class="c-sender" scope="col">Sender</th>
+                  <th class="c-cat" scope="col">Kind</th>
+                  <th class="c-num" scope="col"><button class="sort" data-sort="count" type="button">Emails</button></th>
+                  <th class="c-size" scope="col"><button class="sort" data-sort="bytes" type="button" aria-sort="descending">Weight</button></th>
+                  <th class="c-date" scope="col"><button class="sort" data-sort="newest" type="button">Last sent</button></th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+            <p class="empty" id="empty" hidden>No sender matches this filter.</p>
+          </div>
+        </section>
+
+        <aside class="feed" aria-labelledby="feed-title">
+          <div class="feed-top">
+            <svg class="feed-goblin" id="feed-goblin" aria-hidden="true"><use href="#goblin"/></svg>
+            <div>
+              <h2 id="feed-title">Feed the goblin</h2>
+              <p class="feed-weight"><span id="sel-gb">0 MB</span></p>
+              <p class="feed-meta" id="sel-meta">Tick senders to weigh them.</p>
+            </div>
+          </div>
+          <p class="feed-confirm" id="confirm" hidden></p>
+          <div class="feed-actions">
+            <button class="btn btn-quiet" type="button" id="preview-btn" disabled>Preview</button>
+            <button class="btn btn-primary" type="button" id="eat-btn" disabled><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Move to Trash</button>
+          </div>
+          <p class="feed-result" id="result" role="status" hidden></p>
+          <button class="btn btn-quiet btn-small" type="button" id="undo-btn" hidden><svg class="icon" aria-hidden="true"><use href="#i-undo"/></svg>Undo, put them back</button>
+          <div class="skip" id="skip">
+            <p class="skip-title"><span class="skip-swatch" aria-hidden="true"></span>In Trash: <b id="trash-gb">0 MB</b></p>
+            <p class="skip-text">Trash still counts against your 15 GB. Empty it in Gmail and the scale drops.</p>
+            <a class="btn btn-quiet btn-small" id="gmail-trash" href="https://mail.google.com/mail/u/0/#trash" target="_blank" rel="noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg>Open Gmail Trash</a>
+            <button class="btn btn-quiet btn-small" type="button" id="empty-demo" hidden>Empty the demo Trash</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <p class="toast" id="toast" role="alert" hidden></p>
+</body>
+</html>
